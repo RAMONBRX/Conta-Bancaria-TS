@@ -7,26 +7,26 @@ export function main() {
   do {
     
     console.log(
-      colors.bg.black,
+      colors.bg.gray,
       colors.fg.cyanstrong,
       `    
-        *******************************
-            BANCO DO BRAZIL COM Z
-
-        *******************************
-
-            1 - Criar Conta
-            2 - Listar todas as Contas
-            3 - Buscar Conta por Numero
-            4 - Atualizar Dados da Conta
-            5 - Apagar Conta
-            6 - Sacar
-            7 - Depositar
-            8 - Transferir valores entre Conta
-            0 - Sair
-
-        *******************************`
-    ,colors.reset);
+      ****************************************************
+                BANCO DO BRAZIL COM Z                      
+                                                          
+      ****************************************************
+                                                          
+                1 - Criar Conta                               
+                2 - Listar todas as Contas                    
+                3 - Buscar Conta por Numero                   
+                4 - Atualizar Dados da Conta                  
+                5 - Apagar Conta                              
+                6 - Sacar                                     
+                7 - Depositar                                  
+                8 - Transferir valores entre Conta          
+                0 - Sair                                    
+                                                           
+      *****************************************************`,
+      colors.reset);
     
     menu = leia.questionInt(`\nEntre com a opcao desejada: `);
 
