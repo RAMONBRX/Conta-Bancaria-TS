@@ -1,29 +1,50 @@
 import leia = require("readline-sync");
-import { colors } from "./src/util/colors";
+import { colors } from "./src/util/Colors";
+import { Conta } from "./src/model/Conta";
 
 export function main() {
+
   let menu: number;
+
+  // Instanciar Objetos da Classe Conta
+
+  const c1 = new Conta(1, 1234, "Sofia", 1, 100000);
+
+   c1.visualizar();
+
+  // Teste do Metodo Sacar
+  console.log("Sacar 100,00: ", c1.sacar(100.00));
+  console.log("Sacar 200000,00: ", c1.sacar(200000.00));
+  console.log("Sacar 0,00: ", c1.sacar(0.00));
+  
+  // Testes do Método Depositar
+  console.log("Depositar -10.00: ");
+  c1.depositar(-10.00);
+
+  console.log("Depositar 500.00: ");
+  c1.depositar(500.00);
+  c1.visualizar();
 
   do {
     
     console.log(
       colors.bg.gray,
       colors.fg.cyanstrong,
-      `    
-      ****************************************************
+      `****************************************************
+                                                           
                 BANCO DO BRAZIL COM Z                      
-                                                          
-      ****************************************************
-                                                          
-                1 - Criar Conta                               
-                2 - Listar todas as Contas                    
-                3 - Buscar Conta por Numero                   
-                4 - Atualizar Dados da Conta                  
-                5 - Apagar Conta                              
-                6 - Sacar                                     
-                7 - Depositar                                  
-                8 - Transferir valores entre Conta          
-                0 - Sair                                    
+                                                           
+      *****************************************************
+                                                           
+                1 - Criar Conta                            
+                2 - Listar todas as Contas                 
+                3 - Buscar Conta por Numero                
+                4 - Atualizar Dados da Conta               
+                5 - Apagar Conta                           
+                6 - Sacar                                  
+                7 - Depositar                              
+                8 - Transferir valores entre Conta         
+                0 - Sair                                   
                                                            
       *****************************************************`,
       colors.reset);
@@ -78,7 +99,7 @@ export function main() {
       
       default: {
         console.log(colors.fg.red,`\nOpção invalida!
-                Insira uma opcao do menu.`);
+                Insira uma opção do menu.`);
       }
     }
   } while (true);
