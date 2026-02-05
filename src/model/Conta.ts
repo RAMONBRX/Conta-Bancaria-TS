@@ -1,6 +1,6 @@
 import { colors } from "../util/Colors";
 
-export class Conta{
+export abstract class Conta{
 
     //Atributos da Classe
     private _numero: number;
@@ -123,7 +123,7 @@ export class Conta{
         console.log(`Numero da agência: ${this._agencia}`);
         console.log(`Nome da titular: ${this._titular}`);
         console.log(`Tipo da conta: ${tipo}`);
-        console.log(`Saldo da Conta: ${this._saldo}`);
+        console.log(`Saldo da Conta: R$ ${this._saldo.toFixed(2)}`);
         
     }
 

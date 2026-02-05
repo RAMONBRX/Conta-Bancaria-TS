@@ -1,12 +1,14 @@
 import { colors } from "./src/util/Colors";
 import { Conta } from "./src/model/Conta";
 import { Input } from "./src/util/Input";
+import { ContaCorrente } from "./src/model/ContaCorrente";
+import { ContaPoupança } from "./src/model/ContaPoupança";
 
 export function main() {
   let menu: number;
 
   // Instanciar Objetos da Classe Conta
-
+  /*
   const c1 = new Conta(1, 1234, "Sofia", 1, 100000);
 
   c1.visualizar();
@@ -23,12 +25,40 @@ export function main() {
   console.log("Depositar 500.00: ");
   c1.depositar(500.0);
   c1.visualizar();
+  */
+  // Testes da Classe Conta Corrente
+
+  // const cc1 = new ContaCorrente(2, 5678, "Bianca", 1, 200000.00, 2000.00);
+
+  // cc1.agencia = 1234;
+
+  // cc1.visualizar();
+
+  // // Testes Metodo Sacar - Conta Corrente
+  // console.log("Sacar 1000,00 :", cc1.sacar(1000.00));
+  // console.log("Sacar 200000,00 :", cc1.sacar(200000.00));
+
+  // // Testes Metodo Depositar - Conta Corrente
+  // cc1.depositar(500.00);
+
+  // cc1.visualizar();
+
+  // Teste da Classe Conta Poupança;
+
+  const cp = new ContaPoupança(20, 130, "Ramon", 2, 10000.00, 13);
+
+  cp.depositar(1000);
+  cp.visualizar();
+  cp.sacar(50000);
+  cp.visualizar();
+
 
   do {
     console.log(
       colors.bg.gray,
       colors.fg.cyanstrong,
-      `****************************************************
+      `
+      *****************************************************
                                                            
                 BANCO DO BRAZIL COM Z                      
                                                            
