@@ -2,56 +2,21 @@ import { colors } from "./src/util/Colors";
 import { Conta } from "./src/model/Conta";
 import { Input } from "./src/util/Input";
 import { ContaCorrente } from "./src/model/ContaCorrente";
-import { ContaPoupança } from "./src/model/ContaPoupança";
+import { ContaPoupanca } from "./src/model/ContaPoupanca";
+import { ContaController } from "./src/controller/ContaController";
+import { question, questionInt } from "readline-sync";
+
+  // Criar um objeto global da Classe ContaController
+const contas = new ContaController();
+
+//Criar um array contendo os tipos de conta
+const tipoConta = [`Conta Corrente`, `Conta Poupanca`];
+
 
 export function main() {
+
+  criarContasTeste();
   let menu: number;
-
-  // Instanciar Objetos da Classe Conta
-  /*
-  const c1 = new Conta(1, 1234, "Sofia", 1, 100000);
-
-  c1.visualizar();
-
-  // Teste do Metodo Sacar
-  console.log("Sacar 100,00: ", c1.sacar(100.0));
-  console.log("Sacar 200000,00: ", c1.sacar(200000.0));
-  console.log("Sacar 0,00: ", c1.sacar(0.0));
-
-  // Testes do Método Depositar
-  console.log("Depositar -10.00: ");
-  c1.depositar(-10.0);
-
-  console.log("Depositar 500.00: ");
-  c1.depositar(500.0);
-  c1.visualizar();
-  */
-  // Testes da Classe Conta Corrente
-
-  // const cc1 = new ContaCorrente(2, 5678, "Bianca", 1, 200000.00, 2000.00);
-
-  // cc1.agencia = 1234;
-
-  // cc1.visualizar();
-
-  // // Testes Metodo Sacar - Conta Corrente
-  // console.log("Sacar 1000,00 :", cc1.sacar(1000.00));
-  // console.log("Sacar 200000,00 :", cc1.sacar(200000.00));
-
-  // // Testes Metodo Depositar - Conta Corrente
-  // cc1.depositar(500.00);
-
-  // cc1.visualizar();
-
-  // Teste da Classe Conta Poupança;
-
-  const cp = new ContaPoupança(20, 130, "Ramon", 2, 10000.00, 13);
-
-  cp.depositar(1000);
-  cp.visualizar();
-  cp.sacar(50000);
-  cp.visualizar();
-
 
   do {
     console.log(
@@ -74,7 +39,8 @@ export function main() {
                 8 - Transferir valores entre Conta         
                 0 - Sair                                   
                                                            
-      *****************************************************`,
+      *****************************************************
+      `,
       colors.reset,
     );
 
@@ -87,20 +53,21 @@ export function main() {
 
     switch (menu) {
       case 1: {
+        
+        console.log(colors.fg.whitestrong, `CriarConta: `);
         criarConta();
-        console.log(`${Input.question("Insira um texto  com acento : ")}`);
         keyPress();
         break;
       }
 
       case 2: {
-        listarContas();
+        contas.listarTodas();
         keyPress();
         break;
       }
 
       case 3: {
-        buscarConta();
+        buscarContaPorNumero()
         keyPress();
         break;
       }
@@ -112,7 +79,7 @@ export function main() {
       }
 
       case 5: {
-        ApagarConta();
+        deletarContaPorNumero()
         keyPress();
         break;
       }
@@ -145,30 +112,6 @@ export function main() {
     }
   } while (true);
 
-  function sobre(): void {
-    console.log(`Programa Desenvolvido por Ramon`);
-  }
-
-  function criarConta(): void {
-    console.log("Conta Criada!");
-  }
-
-  function listarContas(): void {
-    console.log("Contas:");
-  }
-
-  function buscarConta(): void {
-    console.log("Insira o numero da Conta a buscar: ");
-  }
-
-  function atualizarConta(): void {
-    console.log("Insira o numero da Conta a atualizar: ");
-  }
-
-  function ApagarConta(): void {
-    console.log("Insira o numero da Conta a apagar: ");
-  }
-
   function sacar(): void {
     console.log("O valor X foi Sacado! ");
   }
@@ -181,11 +124,159 @@ export function main() {
     console.log("O valor X foi Transferido para Conta Y! ");
   }
 
-  /* Função de pausa entre as opções do menu */
+  
+}
+
+
+
+/* Função de pausa entre as opções do menu */
   function keyPress(): void {
     console.log(colors.reset, "\nPressione enter para continuar...");
     Input.prompt();
   }
+
+// Função com dados das pessoa desenvolvedora
+function sobre(): void {
+    console.log(`Programa Desenvolvido por Ramon`);
+  }
+
+// Opção 1 : Criar uma nova Conta
+
+function criarConta(){
+  console.log("\nDigite o numero da agência: ");
+  const agencia = Input.questionInt("");
+
+  console.log("\nDigite nome do titular: ");
+  const titular = Input.question("");
+
+  console.log("\nSelecione o tipo da conta: ");
+  const tipo = Input.keyInSelect(tipoConta, "", {cancel: false}) +1;
+
+  console.log("\nDigite o saldo da conta: ");
+  const saldo = Input.questionFloat("");
+
+  switch(tipo){
+    // conta Corrente
+    case 1:{
+      console.log("\nDigite o limite da conta:");
+      const limite = Input.questionFloat("");
+      contas.cadastrar(new ContaCorrente(
+        contas.gerarNumero(), agencia, titular, tipo, saldo, limite));
+      break;
+    }
+    // Conta Poupança
+    case 2:{
+      console.log("\nDigite o dia do aniversario da conta:");
+      const aniversario = questionInt("");
+      contas.cadastrar(new ContaPoupanca(
+        contas.gerarNumero(), agencia, titular, tipo, saldo, aniversario));
+    }
+  }
+  
+
+  
+}
+
+// Opção 3: Procurar uma Conta pelo numero
+function buscarContaPorNumero(): void{
+
+  console.log("Digite o numero da conta: ");
+  const numero = Input.questionInt("");
+
+  contas.procurarPorNumero(numero);
+
+}
+// Opção 4: Procurar uma Conta pelo numero
+function atualizarConta(): void{
+
+  console.log("Digite o numero da conta: ");
+  const numero = Input.questionInt("");
+
+  const conta = contas.buscarNoArray(numero);
+
+  if (conta !== null){
+
+    // Guarda os valores atuais da conta
+    let agencia = conta.agencia;
+    let titular = conta.titular;
+    const tipo = conta.tipo;
+    let saldo = conta.saldo;
+
+    // Atualização da Agencia
+    console.log(`\n Agência Atual: ${agencia}`);
+    console.log("Digite o número da nova Agência \n (Pressione ENTER para manter o valor atual");
+    let entrada = Input.question("");
+
+    agencia = entrada.trim() === "" ? agencia : parseInt(entrada);
+
+    // Atualização do Titular
+    console.log(`\n Titular Atual: ${titular}`);
+    console.log("Digite o novo nome do Titular \n (Pressione ENTER para manter o valor atual");
+    entrada = Input.question("");
+    titular = entrada.trim() === "" ? titular : entrada;
+
+    // Atualização do Saldo
+    console.log(`\n Saldo Atual: ${saldo}`);
+    console.log("Digite o novo Saldo da Conta \n (Pressione ENTER para manter o valor atual");
+    entrada = Input.question("");
+    saldo = entrada.trim() === "" ? saldo : parseFloat(entrada.replace(",", "."));
+
+    switch(tipo){
+    // Atualização limite Conta Corrente
+    case 1:{
+      let limite = (conta as ContaCorrente).limite;
+      console.log(`\n limite Atual: ${limite}`);
+      console.log("\nDigite o novo limite da conta: \n (Pressione ENTER para manter o valor atual");
+      entrada= Input.question("");
+      limite = entrada.trim() === "" ? limite : parseFloat(entrada.replace(",", "."));
+      contas.atualizar(new ContaCorrente(numero, agencia, titular, tipo, saldo, limite));
+      break;
+    }
+    // Atualização aniversario Conta Poupança
+    case 2:{
+      let aniversario = (conta as ContaPoupanca).Aniversario;
+      console.log(`\n Aniversario Atual: ${aniversario}`);
+      console.log("\nDigite novo dia de aniversario da conta: \n (Pressione ENTER para manter o valor atual");
+      entrada = Input.question("");
+      aniversario = entrada.trim() === "" ? aniversario : parseInt(entrada);
+      contas.atualizar(new ContaPoupanca(numero, agencia, titular, tipo, saldo, aniversario));
+      
+    }
+  }
+
+    agencia = entrada.trim() === "" ? agencia : parseInt(entrada);
+
+  }else {
+    console.log(colors.fg.red, `A conta número ${numero} não existe!`, colors.reset);
+  }
+}
+
+// Opção 5: Procurar uma Conta pelo numero
+function deletarContaPorNumero(): void{
+
+  console.log("Digite o numero da conta: ");
+  const numero = Input.questionInt("");
+
+  contas.procurarPorNumero(numero);
+  let confirmacao = Input.keyInSelect(["Sim", "Não"],"Deseja realmente deletar a conta? (Y/N)");
+  if(confirmacao){
+    contas.deletar(numero);
+}else{
+  console.log("Exclusão cancelada");
+}
+}
+  
+
+function criarContasTeste(): void{
+   
+    // Instâncias da Classe ContaCorrente
+    contas.cadastrar(new ContaCorrente(contas.gerarNumero(), 1234, 'Amanda Magro', 1, 1000000.00, 100000.00));
+    contas.cadastrar(new ContaCorrente(contas.gerarNumero(), 4578, 'João da Silva', 1,  1000.00, 100.00));
+ 
+    // Instâncias da Classe ContaPoupança
+    contas.cadastrar(new ContaPoupanca(contas.gerarNumero(), 5789, "Geana Almeida", 2, 10000, 10));
+    contas.cadastrar(new ContaPoupanca(contas.gerarNumero(), 5698, "Jean Lima", 2, 15000, 15));
+ 
 }
 
 main();

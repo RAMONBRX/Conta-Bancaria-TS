@@ -116,10 +116,10 @@ export abstract class Conta{
                 tipo = "Tipo Inválido";
         }
 
-        console.log("************************************");
+        console.log("\n************************************");
         console.log("            DADOS DA CONTA          ");
         console.log("************************************");
-        console.log(`Numero da conta: ${this._numero}`);
+        console.log(`\nNumero da conta: ${this._numero}`);
         console.log(`Numero da agência: ${this._agencia}`);
         console.log(`Nome da titular: ${this._titular}`);
         console.log(`Tipo da conta: ${tipo}`);
