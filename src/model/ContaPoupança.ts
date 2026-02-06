@@ -9,6 +9,22 @@ export class ContaPoupança extends Conta{
 		this._Aniversario = aniversario;
 	}
 
+    /**
+     * Getter Aniversario
+     * @return {number}
+     */
+	public get Aniversario(): number {
+		return this._Aniversario;
+	}
+
+    /**
+     * Setter Aniversario
+     * @param {number} value
+     */
+	public set Aniversario(value: number) {
+		this._Aniversario = value;
+	}
+
     public visualizar(): void {
         super.visualizar();
         console.log(`Aniversario da conta dia: ${this._Aniversario}`);
